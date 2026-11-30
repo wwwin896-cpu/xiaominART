@@ -89,9 +89,8 @@
 # 2.5 /discover/ 原本指 art-direction；2026-10-15 art-direction 下线后改指 about（见 2.6 末尾）
 
 # ── 2.6 展示型品牌站精简（2026-10-15 业主裁决）：五个零内链页面下线 ──
-# blessings（古文字与字义）：唯一直接入口已删；数据保留，待「字游记」资料备齐再启
-/blessings / 301
-/blessings/ / 301
+# blessings（古文字与字义）：索引页 2026-11-30 以三字考据聚合页复活，
+# 单字详情 blessings/{slug} 仍 301（二期再做单字页）
 /blessings/* / 301
 # referral（分享推荐）：承诺手稿礼遇但用 mailto 且自我否认，不符合「保障售后」定位
 /referral / 301

@@ -1,0 +1,128 @@
+---
+/**
+ * 字考据聚合页（2026-11-30 新建，一期：福 / 安 / 静）
+ *
+ * 目标：承接「福字的由来」「福字书法」等长尾搜索，也把站内三个
+ * 单字作品（an-ning / xin-jing-ze-tai / fu-shou-kang-ning）的字源
+ * 讲清楚——文案纪律（copy-voice §3）：古文字解读务必准确，
+ * 出处落到《说文解字》等具体文献；拿不准的字形不硬认。
+ *
+ * 路径历史：/blessings/ 索引页 2026-10-15 曾因零内链下线（301 回首页），
+ * 本次以三字考据聚合页复活，_redirects 中两条索引 301 已删；
+ * blessings/{slug} 详情 301 保留（二期再做单字详情页）。
+ *
+ * 关键词纪律：「福字的由来」全页 2 次（title + 首节内文各 1）。
+ */
+import Layout from '../../layouts/Layout.astro';
+import PageFaq from '../../components/PageFaq.astro';
+
+const glyphs = [
+  {
+    char: '福',
+    pinyin: 'Fú',
+    en: 'Blessing',
+    works: [
+      { slug: '/gifts/fu-shou-kang-ning/', name: '福壽康寧 · 堂上三多' },
+      { slug: '/oracle/', name: '甲骨文集 · 集福' },
+    ],
+    paragraphs: [
+      '甲骨文的福：一侧是祭台「示」，一侧是盛满酒的容器「畐」，有的字形还添一只捧着的手。把最贵重的东西端到神主面前，求的是丰足与护祐。',
+      '《说文解字》训：「福，祐也。」三千多年过去，这个字仍是中国人过年写在纸上的第一心愿。',
+      '送法：新年、长辈寿诞、乔迁都压得住。幅式上四字吉语（福寿康宁一类的旧词有出处）最稳，单字福配释读一页，是更轻的写法。',
+    ],
+  },
+  {
+    char: '安',
+    pinyin: 'Ān',
+    en: 'Peace',
+    works: [{ slug: '/gifts/an-ning/', name: '安寧 · 室雅人安' }],
+    paragraphs: [
+      '甲骨文的安：屋顶「宀」下一个「女」。有家可栖，即是安——造字的人把安稳写成了一间屋子。',
+      '《说文解字》训：「安，静也。从女在宀下。」本义是居处平静，后来才引申出心安、安定。',
+      '送法：乔迁第一字。新居安好，比「恭喜」更贴近住进去以后的日子；婚房与长辈家宅，也在这一个字里。',
+    ],
+  },
+  {
+    char: '静',
+    pinyin: 'Jìng',
+    en: 'Stillness',
+    works: [{ slug: '/gifts/xin-jing-ze-tai/', name: '心静则泰 · 一茎定气' }],
+    paragraphs: [
+      '金文的静：一侧是「青」，一侧是「争」。《说文解字》训「审也」——把纷杂的颜色分辨清楚，是它最早的意思；不喧哗、心绪安定，是后来长出的含义。',
+      '「青」是草木初生的颜色。一个安静的字里，藏着一点生机，这也是书房与茶室愿意挂它的缘故。',
+      '送法：写给常读书、常喝茶的人，或作为新年的自持之礼。心静则泰，泰然后诸事有处落。',
+    ],
+  },
+];
+
+const faqItems = [
+  {
+    q: '福字为什么有人倒着贴？',
+    a: '「倒」谐音「到」，是民间张贴的口彩习俗。装裱的福字作品按正幅书写、正挂，不取倒贴——它是要长年挂在墙上的字，不是一张年画。',
+  },
+  {
+    q: '福字书法写甲骨文、金文版本，有什么讲究？',
+    a: '甲骨、金文是更早的字形，写的是字的本源样貌，适合书房、茶室一类讲究来处的空间。每幅都附释读一页，收礼的人看得懂它写的是什么。',
+  },
+  {
+    q: '三个字里怎么选？',
+    a: '按要送的那句话选：祝丰足选福，祝家宅选安，祝心绪选静。拿不准就说出对象与缘由，题字方向一起定。',
+  },
+];
+---
+
+<Layout
+  title="福字的由来｜福·安·静三字考据｜小民艺术"
+  description="福字的由来、安与静的字源考据：从甲骨文与《说文解字》讲起，每字一段来历、一段送法，配站内对应的手写作品。把一个字的来历讲清楚，再送出去。"
+  canonical="https://xiaominart.com/blessings/"
+>
+  <main class="wrap bl-page">
+    <header class="bl-head">
+      <span class="eyebrow">Glyphs / 字考据</span>
+      <h1 class="serif">福、安、静——把一个字的来历，讲清楚再送出去</h1>
+      <p class="bl-lead">
+        这三个字是站内最常被写进定制里的字。每一字先讲字形来历（甲骨、金文与《说文解字》的出处），
+        再讲它适合送给谁、挂在哪。
+      </p>
+    </header>
+
+    {glyphs.map((g) => (
+      <section class="bl-glyph">
+        <div class="bl-seal serif">
+          <span class="bl-big">{g.char}</span>
+          <span class="bl-pinyin">{g.pinyin} · {g.en}</span>
+        </div>
+        <div class="bl-body">
+          {g.paragraphs.map((p) => <p>{p}</p>)}
+          <p class="bl-works">
+            站内对应作品：{g.works.map((w, i) => <>{i > 0 && '、'}<a href={w.slug}>{w.name}</a></>)}
+          </p>
+        </div>
+      </section>
+    ))}
+
+    <PageFaq items={faqItems} heading="送字的三个常见问题" />
+  </main>
+</Layout>
+
+<style>
+  .bl-page { max-width: 760px; margin: 0 auto; padding: 64px 24px 96px; }
+  .bl-head { border-bottom: 1px solid var(--line); padding-bottom: 26px; }
+  .bl-head h1 { font-size: 38px; font-weight: 500; line-height: 1.3; margin: 12px 0 0; }
+  .bl-lead { color: var(--ink-soft); font-size: 15px; line-height: 1.9; margin: 16px 0 0; }
+  .bl-glyph { display: grid; grid-template-columns: 150px 1fr; gap: 28px; padding: 34px 0; border-bottom: 1px solid var(--line); }
+  .bl-seal { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding-top: 4px; }
+  .bl-big { font-size: 96px; line-height: 1; color: var(--ink); }
+  .bl-pinyin { font: 13px var(--font-display-en), Georgia, serif; color: var(--cinnabar-deep); text-align: center; }
+  .bl-body p { color: var(--ink-soft); font-size: 15px; line-height: 1.9; margin: 0 0 12px; }
+  .bl-works { font-size: 13.5px !important; }
+  .bl-works a { color: var(--cinnabar); }
+  @media (max-width: 767px) {
+    .bl-page { padding: 48px 20px 72px; }
+    .bl-head h1 { font-size: 28px; }
+    .bl-glyph { grid-template-columns: 1fr; gap: 16px; padding: 26px 0; }
+    .bl-seal { flex-direction: row; align-items: baseline; gap: 12px; }
+    .bl-big { font-size: 56px; }
+    .bl-pinyin { text-align: left; }
+  }
+</style>

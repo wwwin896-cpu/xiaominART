@@ -62,6 +62,8 @@ const staticRoutes: { path: string; files: string[] }[] = [
   { path: 'calligraphy-gifts/', files: [P('calligraphy-gifts/index.astro'), 'src/lib/keystatic.ts', ...CONTENT] },
   // 新年礼物专题页（2026-11-30）：承接「新年礼物」「春节礼品」贺岁搜索峰值（元旦/春节时间线 + FAQPage）
   { path: 'new-year-gifts/', files: [P('new-year-gifts/index.astro'), 'src/lib/keystatic.ts', ...CONTENT] },
+  // 字考据聚合页（2026-11-30 一期：福/安/静）：承接「福字的由来」等长尾词；索引页由 301 复活
+  { path: 'blessings/', files: [P('blessings/index.astro'), ...CONTENT] },
   { path: 'scenes/', files: [P('scenes/index.astro')] },
   { path: 'artists/', files: [P('artists/index.astro'), ...CONTENT] },
   { path: 'business-gifts/', files: [P('business-gifts/index.astro')] },
