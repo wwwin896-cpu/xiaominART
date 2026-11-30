@@ -1,7 +1,7 @@
 {
   "version": 1,
   "site": "https://xiaominart.com",
-  "updatedAt": "2026-11-27T00:27:08.482Z",
+  "updatedAt": "2026-11-30T05:54:47.957Z",
   "urls": {
     "https://xiaominart.com/": {
       "pushedAt": "2026-11-08",
@@ -14,14 +14,14 @@
       "count": 5
     },
     "https://xiaominart.com/gifts/ready-made/": {
-      "pushedAt": "2026-11-11",
-      "lastmod": "2026-11-08",
-      "count": 9
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-27",
+      "count": 10
     },
     "https://xiaominart.com/gift-guide/": {
-      "pushedAt": "2026-11-24",
-      "lastmod": "2026-11-24",
-      "count": 4
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-30",
+      "count": 5
     },
     "https://xiaominart.com/scenes/": {
       "pushedAt": "2026-10-18",
@@ -29,9 +29,9 @@
       "count": 2
     },
     "https://xiaominart.com/artists/": {
-      "pushedAt": "2026-11-11",
-      "lastmod": "2026-11-08",
-      "count": 9
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-27",
+      "count": 10
     },
     "https://xiaominart.com/business-gifts/": {
       "pushedAt": "2026-10-31",
@@ -149,9 +149,9 @@
       "count": 2
     },
     "https://xiaominart.com/works/": {
-      "pushedAt": "2026-11-11",
-      "lastmod": "2026-11-08",
-      "count": 3
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-27",
+      "count": 4
     },
     "https://xiaominart.com/stories/": {
       "pushedAt": "2026-11-08",
@@ -164,9 +164,9 @@
       "count": 1
     },
     "https://xiaominart.com/zodiac/": {
-      "pushedAt": "2026-11-11",
-      "lastmod": "2026-11-08",
-      "count": 3
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-27",
+      "count": 4
     },
     "https://xiaominart.com/intangible/": {
       "pushedAt": "2026-11-06",
@@ -174,14 +174,14 @@
       "count": 1
     },
     "https://xiaominart.com/verify/": {
-      "pushedAt": "2026-11-11",
-      "lastmod": "2026-11-08",
-      "count": 3
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-27",
+      "count": 4
     },
     "https://xiaominart.com/gifts/quiet-entry-gift/": {
-      "pushedAt": "2026-11-11",
-      "lastmod": "2026-11-08",
-      "count": 2
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-27",
+      "count": 3
     },
     "https://xiaominart.com/gifts/cinnabar-note-gift/": {
       "pushedAt": "2026-11-11",
@@ -219,9 +219,9 @@
       "count": 2
     },
     "https://xiaominart.com/oracle/": {
-      "pushedAt": "2026-11-11",
-      "lastmod": "2026-11-08",
-      "count": 2
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-27",
+      "count": 3
     },
     "https://xiaominart.com/gifts/bao-pu-shou-zheng/": {
       "pushedAt": "2026-11-12",
@@ -299,9 +299,9 @@
       "count": 1
     },
     "https://xiaominart.com/calligraphy-gifts/": {
-      "pushedAt": "2026-11-24",
-      "lastmod": "2026-11-24",
-      "count": 1
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-30",
+      "count": 2
     },
     "https://xiaominart.com/gifts/yi-ru-luan-feng/": {
       "pushedAt": "2026-11-24",
@@ -436,6 +436,11 @@
     "https://xiaominart.com/gifts/cha-li-qian-kun-da/": {
       "pushedAt": "2026-11-27",
       "lastmod": "2026-11-08",
+      "count": 1
+    },
+    "https://xiaominart.com/new-year-gifts/": {
+      "pushedAt": "2026-11-30",
+      "lastmod": "2026-11-30",
       "count": 1
     }
   }
