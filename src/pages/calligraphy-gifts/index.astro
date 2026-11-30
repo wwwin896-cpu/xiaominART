@@ -101,7 +101,7 @@ const faqItems = [
         <a href="/occasions/opening/"><b>开业</b><p>四字为上限，避开行业的忌字，牌匾与挂轴是两种规格。</p></a>
       </div>
       <p class="cg-more">
-        按人挑：送<a href="/recipients/parents/">长辈</a>、<a href="/recipients/teachers/">老师</a>、
+        贺岁送礼看<a href="/new-year-gifts/">新年礼物专题</a>；按人挑：送<a href="/recipients/parents/">长辈</a>、<a href="/recipients/teachers/">老师</a>、
         <a href="/recipients/clients/">客户</a>、<a href="/recipients/friends/">朋友</a>，
         各有各的写法；挂的位置看<a href="/scenes/">书法挂在哪</a>。
       </p>
@@ -138,6 +138,9 @@ const faqItems = [
   .cg-cta { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
   .cg-grid h2, .cg-routes h2, .cg-paths h2 { font-size: 34px; font-weight: 500; margin: 12px 0 24px; }
   .cg-grid { border-top: 1px solid var(--line); }
+  /* 2026-11-30 补：gift-grid 此前无任何页面定义，商品卡一直单列漏排；
+     与 wishlist/occasions 同参补三列，移动端单列 */
+  .gift-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 30px; }
   .cg-routes { border-top: 1px solid var(--line); }
   .cg-route-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .cg-route-grid a { padding: 20px 20px 24px 0; text-decoration: none; }
@@ -161,6 +164,7 @@ const faqItems = [
     .cg-route-grid { grid-template-columns: 1fr; }
     .cg-route-grid a, .cg-route-grid a + a { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
     .cg-route-grid a:last-child { border-bottom: 0; }
+    .gift-grid { grid-template-columns: 1fr; gap: 30px; }
     .cg-path-grid { grid-template-columns: 1fr; }
     .cg-path-grid article + article { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
     .cg-grid h2, .cg-routes h2, .cg-paths h2 { font-size: 27px; }

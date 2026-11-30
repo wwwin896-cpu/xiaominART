@@ -1,0 +1,203 @@
+---
+/**
+ * 新年礼物专题页（2026-11-30 新建）
+ *
+ * 目标词：「新年礼物」「春节礼品」。两词此前全站零占用，
+ * 本页承接 12 月起「元旦/春节送什么礼物」的搜索峰值（全年最高点）。
+ *
+ * 关键词纪律（quality-seo §5）：「新年礼物」title+description+H1 各 1 共 3 次；
+ * 「春节礼品」description+正文 2 次。正文一律用变体（年礼 / 贺岁的字 /
+ * 新一年的祝愿），不做堆砌。
+ *
+ * 时间线（2027 年，已核对）：元旦 1 月 1 日（周五）；除夕 2 月 5 日（周五）；
+ * 正月初一 2 月 6 日（周六）。页面上只给日期事实与建议，不写死物流承诺。
+ *
+ * 结构：hero → 备礼时间线 → 按对象精选（真实商品卡，getGiftCatalog）→
+ * 三条送礼路线（内链 recipients / business-gifts）→ 两条路径 →
+ * FAQ（PageFaq 组件：可见问答与 FAQPage JSON-LD 同源）。
+ */
+import Layout from '../../layouts/Layout.astro';
+import GiftCard from '../../components/GiftCard.astro';
+import PageFaq from '../../components/PageFaq.astro';
+import { getGiftCatalog } from '../../lib/keystatic';
+
+const catalog = getGiftCatalog();
+
+// 贺岁六件：长辈 / 挚友客户 / 应季 / 家宅 / 自持 / 年前乔迁。
+// slug 缺失时自动跳过，不占位。
+const FEATURED_SLUGS = [
+  'fu-shou-kang-ning', // 福寿康宁 · 长辈
+  'jin-lan', // 金兰 · 挚友与客户
+  'seasonal-letter-gift', // 四时一笺 · 应季问候
+  'an-ning', // 安宁 · 家宅平安
+  'xin-jing-ze-tai', // 心静则泰 · 新年自持
+  'tui-chuang-jiang-wu-ji', // 推窗 · 年前乔迁
+];
+const featured = FEATURED_SLUGS.map(
+  (slug) => catalog.products.find((p) => p.slug === slug)
+).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const faqItems = [
+  {
+    q: '节前最晚什么时候下单？',
+    a: '现货作品 48 小时内发出，节前能否准时以顺丰实际时效为准，除夕前一周建议只看现货；定制需要书写与装裱周期，建议提前两周以上沟通。',
+  },
+  {
+    q: '新年写什么字合适？',
+    a: '两条路：四字吉语取旧词，福寿康宁、万事恒通这类有出处的祝愿；单字取福、安、静一类的字，配释读一页。写给谁、过什么年先告诉我们，题字方向一起定。',
+  },
+  {
+    q: '可以指定写的内容吗？',
+    a: '可以。定制从你要的那句话开始，落款写受赠人名与缘由，作品因为这行字只属于这一家。',
+  },
+  {
+    q: '包装怎么处理？',
+    a: '黑胡桃实木装裱、藏品证书与释读卡、礼盒包装，手写贺卡随附。收礼人拿到即可挂起，不必再配画框。',
+  },
+  {
+    q: '公司年会要送一批，能做吗？',
+    a: '能。年会伴手礼与客户年礼都可以批量定制，不设固定起订量，对公结算、可开增值税专用发票，流程见商务礼赠页面。',
+  },
+];
+---
+
+<Layout
+  title="新年礼物｜元旦春节贺岁的手写字｜小民艺术"
+  description="新年礼物选手写的字：一句祝愿落成能挂起来的作品，比红包郑重。春节礼品现货 ¥199 起、48 小时内发出，定制从你要的那句话开始，含黑胡桃实木装裱与藏品证书。2027 年元旦 1 月 1 日、正月初一 2 月 6 日，备礼时间线与题字建议都在这一页。"
+>
+  <main>
+    <section class="container ny-hero">
+      <span class="eyebrow">New Year Gifts / 贺岁专题</span>
+      <h1 class="serif">新年礼物：把新一年的祝愿，写成挂得住的字</h1>
+      <p class="ny-lead">
+        元旦与春节之间隔着一整个腊月，礼物可以一样，写法不必一样。
+        手写的字比红包郑重，比印制的礼盒留得住——挂上墙，一年都看得见。
+      </p>
+      <div class="ny-cta">
+        <a class="btn btn-primary" href="/gifts/">先看现货</a>
+        <a class="btn btn-secondary" href="/custom/personal/">写一句定制的话</a>
+      </div>
+    </section>
+
+    <section class="container section ny-timeline">
+      <span class="eyebrow">Timeline / 备礼时间线</span>
+      <h2 class="serif">什么时候下单，来得及</h2>
+      <div class="ny-tl-grid">
+        <article>
+          <b>现在起</b>
+          <h3 class="serif">定制，从容写</h3>
+          <p>定制含书写、装裱与包装周期，赶上元旦或春节的日期，建议提前两周以上沟通。</p>
+        </article>
+        <article>
+          <b>12 月下旬起</b>
+          <h3 class="serif">现货，接住时间</h3>
+          <p>已经写好、装裱完成的作品 48 小时内顺丰发出，一物一件，¥199 起。</p>
+        </article>
+        <article>
+          <b>2027 年节点</b>
+          <h3 class="serif">两个日子</h3>
+          <p>元旦 1 月 1 日（周五）；除夕 2 月 5 日、正月初一 2 月 6 日。两个日期之间，贺岁的字可以各写各的。</p>
+        </article>
+      </div>
+    </section>
+
+    {
+      featured.length > 0 && (
+        <section class="container section ny-grid">
+          <span class="eyebrow">Featured / 贺岁六件</span>
+          <h2 class="serif">按收字的人，先筛一遍</h2>
+          <div class="gift-grid">
+            {featured.map((product) => (
+              <GiftCard product={product} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    <section class="container section ny-routes">
+      <span class="eyebrow">By person / 按人走</span>
+      <h2 class="serif">春节礼品最集中的三路</h2>
+      <div class="ny-route-grid">
+        <a href="/recipients/parents/"><b>送长辈</b><p>福寿、康宁一类的祝愿写得端正，四字为上限，装裱要经得住挂一整年。</p></a>
+        <a href="/recipients/clients/"><b>送客户与挚友</b><p>一句共同经历的话比通用吉语有分量，落款写明缘由，年礼就有了来历。</p></a>
+        <a href="/business-gifts/"><b>公司年会与批量年礼</b><p>不设固定起订量，对公结算，可开增值税专用发票，包装规格按件数定。</p></a>
+      </div>
+      <p class="ny-more">
+        场合相近的还有<a href="/calligraphy-gifts/">书法礼品专题</a>与
+        <a href="/gift-guide/">选礼指南</a>；福、安等字的意思与来历，见<a href="/works/">字形考据</a>。
+      </p>
+    </section>
+
+    <section class="container section ny-paths">
+      <span class="eyebrow">Two paths / 两条路径</span>
+      <h2 class="serif">现货马上有，定制慢慢写</h2>
+      <div class="ny-path-grid">
+        <article>
+          <b>现货</b>
+          <h3 class="serif">48 小时内发出</h3>
+          <p>已经写好、装裱完成，一物一件，¥199 起。临近日期，从这里开始看。</p>
+          <a class="btn btn-secondary" href="/gifts/ready-made/">看写好的作品</a>
+        </article>
+        <article>
+          <b>定制</b>
+          <h3 class="serif">从一句话开始</h3>
+          <p>单幅起做，按对象与场合给题字建议，含装裱与包装。要写给某个人的一句具体的话，选这里。</p>
+          <a class="btn btn-secondary" href="/custom/personal/">了解个人定制</a>
+        </article>
+      </div>
+    </section>
+
+    <PageFaq items={faqItems} heading="节前备礼的几件事" />
+  </main>
+</Layout>
+
+<style>
+  .ny-hero { padding: 96px 0 64px; }
+  .ny-hero h1 { max-width: 900px; font-size: clamp(42px, 6vw, 72px); font-weight: 500; line-height: 1.2; margin: 20px 0; }
+  .ny-lead { max-width: 680px; color: var(--ink-soft); font-size: 17px; line-height: 1.9; }
+  .ny-cta { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+  .ny-timeline h2, .ny-grid h2, .ny-routes h2, .ny-paths h2 { font-size: 34px; font-weight: 500; margin: 12px 0 24px; }
+  .ny-timeline { border-top: 1px solid var(--line); }
+  .ny-tl-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ny-tl-grid article { padding: 20px 20px 24px 0; }
+  .ny-tl-grid article + article { border-left: 1px solid var(--line); padding-left: 20px; }
+  .ny-tl-grid b { color: var(--cinnabar); font: 13px var(--font-mono); }
+  .ny-tl-grid h3 { font-size: 22px; font-weight: 500; margin: 12px 0 8px; }
+  .ny-tl-grid p { color: var(--ink-soft); font-size: 13px; line-height: 1.8; margin: 0; }
+  .ny-grid { border-top: 1px solid var(--line); }
+  /* GiftCard 网格：全局无 .gift-grid 样式，各页自带（与 wishlist/occasions 同参） */
+  .gift-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px 30px; }
+  .ny-routes { border-top: 1px solid var(--line); }
+  .ny-route-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ny-route-grid a { padding: 20px 20px 24px 0; text-decoration: none; }
+  .ny-route-grid a + a { border-left: 1px solid var(--line); padding-left: 20px; }
+  .ny-route-grid a:hover b { color: var(--cinnabar); }
+  .ny-route-grid b { font-size: 18px; font-weight: 500; color: var(--ink); }
+  .ny-route-grid p { color: var(--ink-soft); font-size: 13px; line-height: 1.8; margin: 10px 0 0; }
+  .ny-more { color: var(--ink-soft); font-size: 14px; margin-top: 18px; }
+  .ny-more a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .ny-paths { border-top: 1px solid var(--line); }
+  .ny-path-grid { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .ny-path-grid article { padding: 24px 32px 28px 0; display: flex; flex-direction: column; }
+  .ny-path-grid article + article { border-left: 1px solid var(--line); padding-left: 32px; }
+  .ny-path-grid b { color: var(--cinnabar); font: 13px var(--font-mono); }
+  .ny-path-grid h3 { font-size: 26px; font-weight: 500; margin: 14px 0 8px; }
+  .ny-path-grid p { color: var(--ink-soft); font-size: 14px; line-height: 1.85; margin: 0 0 16px; max-width: 40em; }
+  .ny-path-grid .btn { margin-top: auto; align-self: flex-start; }
+  @media (max-width: 767px) {
+    .ny-hero { padding: 56px 0 44px; }
+    .ny-hero h1 { font-size: 40px; }
+    .ny-lead { font-size: 15px; }
+    .ny-timeline h2, .ny-grid h2, .ny-routes h2, .ny-paths h2 { font-size: 27px; }
+    .ny-tl-grid { grid-template-columns: 1fr; }
+    .ny-tl-grid article, .ny-tl-grid article + article { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .ny-tl-grid article:last-child { border-bottom: 0; }
+    .gift-grid { grid-template-columns: 1fr; gap: 30px; }
+    .ny-route-grid { grid-template-columns: 1fr; }
+    .ny-route-grid a, .ny-route-grid a + a { padding: 16px 0; border-left: 0; border-bottom: 1px solid var(--line); }
+    .ny-route-grid a:last-child { border-bottom: 0; }
+    .ny-path-grid { grid-template-columns: 1fr; }
+    .ny-path-grid article + article { border-left: 0; border-top: 1px solid var(--line); padding-left: 0; }
+  }
+</style>

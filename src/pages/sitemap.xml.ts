@@ -60,6 +60,8 @@ const staticRoutes: { path: string; files: string[] }[] = [
   { path: 'gift-guide/', files: [P('gift-guide/index.astro'), 'src/lib/keystatic.ts'] },
   // 书法礼品落地页（2026-11-14）：承接「书法礼品」确切搜索词，含 FAQPage 结构化数据
   { path: 'calligraphy-gifts/', files: [P('calligraphy-gifts/index.astro'), 'src/lib/keystatic.ts', ...CONTENT] },
+  // 新年礼物专题页（2026-11-30）：承接「新年礼物」「春节礼品」贺岁搜索峰值（元旦/春节时间线 + FAQPage）
+  { path: 'new-year-gifts/', files: [P('new-year-gifts/index.astro'), 'src/lib/keystatic.ts', ...CONTENT] },
   { path: 'scenes/', files: [P('scenes/index.astro')] },
   { path: 'artists/', files: [P('artists/index.astro'), ...CONTENT] },
   { path: 'business-gifts/', files: [P('business-gifts/index.astro')] },
