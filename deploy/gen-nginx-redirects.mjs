@@ -27,7 +27,9 @@ for (const rawLine of src.split(/\r?\n/)) {
   let pattern;
   if (from.endsWith('/*')) {
     const prefix = from.slice(0, -2);
-    pattern = `^${escapeRe(prefix)}(/.*)?$`;
+    // 2026-11-30：(/.*)? 换成 (/.+)? —— 空组会把索引页（/blessings/ 本身）
+    // 一起 301，索引页与详情页并存时索引页必须放行（blessings 复活当天踩到）。
+    pattern = `^${escapeRe(prefix)}(/.+)?$`;
   } else {
     pattern = `^${escapeRe(from.replace(/\/$/, ''))}/?$`;
   }
