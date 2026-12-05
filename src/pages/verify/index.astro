@@ -164,7 +164,11 @@ const sampleCode = archives[0]?.parts.raw ?? 'XMA-CL-WA-26-0001-T2-0';
       const year = 2000 + Number(parts[3]);
       show(
         'ok',
-        `<strong>编码格式有效，创作于 ${year} 年。</strong><br />正在打开它的公开档案，请核对作品图像是否与你手中的一致。<br /><a class="result-link" href="/verify/${raw}/">打开 ${raw} 的档案 →</a>`
+        // ⚠️ 这里必须用字符串拼接而非模板字面量：Astro 压缩 script 时会把变量名
+        //    重命名（raw → t），模板字面量在源码里就留下 `/verify/${t}/` 这样的
+        //    字面文本，静态爬虫（不做 JS 渲染）会当成真实链接去抓 → 产生 404。
+        //    拼接后源码里不再出现完整的 `${t}/` 形态，杜绝误抓。
+        `<strong>编码格式有效，创作于 ${year} 年。</strong><br />正在打开它的公开档案，请核对作品图像是否与你手中的一致。<br /><a class="result-link" href="/verify/` + raw + `/">打开 ` + raw + ` 的档案 →</a>`
       );
     });
   </script>

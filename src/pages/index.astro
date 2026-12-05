@@ -283,6 +283,12 @@ const itemCount = showcaseItemCount;
     <div class="choice-grid">
       {sceneCards.map((card) => <a class="choice-card" href={card.href} data-event="scene_view"><figure><Pic src={card.image} alt={card.alt} loading="lazy" decoding="async" /><button class="lb-zoom" type="button" data-lb-zoom data-lb-group="choice" aria-label={`放大查看「${card.title}」`}><span aria-hidden="true">⤢</span></button></figure><div class="choice-copy"><span class="mono choice-tag">{card.tag}</span><h3 class="serif">{card.title}</h3><p>{card.body}</p><div class="choice-meta"><span class="card-link">以此为灵感</span></div></div></a>)}
     </div>
+    {/* 专题内链（2026-12-05）：把新年礼物专题与字源考据页接入首页链接图，
+        解决这两个重点落地页此前「只靠 sitemap、首页无入口」的孤岛问题。 */}
+    <nav class="topic-links" aria-label="专题推荐">
+      <a href="/new-year-gifts/" class="topic-link"><span class="mono topic-link-tag">贺岁专题</span><span class="serif">新年礼物 · 把心意写进新的一年</span><span class="topic-link-arrow" aria-hidden="true">→</span></a>
+      <a href="/blessings/" class="topic-link"><span class="mono topic-link-tag">字源解读</span><span class="serif">福 · 安 · 静——一个字走了几千年</span><span class="topic-link-arrow" aria-hidden="true">→</span></a>
+    </nav>
   </section>
 
   {/* ── 01b / 生肖纪岁（2026-10-17 业主定档，字游记第一辑）────────────────
@@ -511,6 +517,13 @@ const itemCount = showcaseItemCount;
   .story-copy blockquote { margin: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.95; }
   .story-tag { margin-top: auto; color: var(--muted); font-size: 11px; letter-spacing: .08em; }
   .stories-more { margin-top: 30px; }
+  /* 专题内链条（2026-12-05）：两条横向卡片，桌面并排、移动端堆叠 */
+  .topic-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+  .topic-link { display: flex; flex-direction: column; gap: 8px; position: relative; padding: 24px 26px; border: 1px solid var(--line-soft); border-radius: var(--radius-md); background: var(--paper-light); text-decoration: none; color: inherit; transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out); }
+  .topic-link:hover { transform: translateY(-4px); box-shadow: var(--lift-shadow-sm); }
+  .topic-link-tag { color: var(--cinnabar); letter-spacing: .08em; font-size: 12px; }
+  .topic-link .serif { font-size: clamp(17px, 1.8vw, 21px); line-height: 1.5; padding-right: 24px; }
+  .topic-link-arrow { position: absolute; right: 24px; bottom: 26px; color: var(--ink-soft); font-size: 20px; }
   .process-rail { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
   .process-card { border-top: 1px solid var(--line); padding: 22px 18px 0 0; }
   .step-no { color: var(--cinnabar); font-size: 13px; }
@@ -536,6 +549,8 @@ const itemCount = showcaseItemCount;
     .story-copy { padding: 22px; }
   }
   @media (max-width: 767px) {
+    .topic-links { grid-template-columns: 1fr; gap: 12px; margin-top: 28px; }
+    .topic-link { padding: 20px 22px; }
     /* 移动端双核卡 + 企业卡的左右留白（2026-10-31）：
        三张卡原来是贴边满宽，和下方 MobileShowcase 的 16px 内边距不对齐，
        视觉上像「卡从屏幕缝里长出来」。这里统一 16px，与商品卡左沿对齐。 */
