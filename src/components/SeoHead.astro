@@ -30,6 +30,9 @@ interface Props {
 }
 
 const { title, description, url, image, noindex, breadcrumbs, ogType = 'website' } = Astro.props;
+/** 页面更新时间（2026-12-05 百度收录诊断 P0 项）：构建期取当天日期，
+ *  每次部署自动刷新，供百度判断页面时效性。零客户端交互。 */
+const buildDate = new Date().toISOString().slice(0, 10);
 ---
 
 <meta charset="UTF-8" />
@@ -37,6 +40,7 @@ const { title, description, url, image, noindex, breadcrumbs, ogType = 'website'
 <meta name="description" content={description} />
 <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow'} />
 <link rel="canonical" href={url} />
+<meta name="dateUpdate" content={buildDate} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={ogType} />
