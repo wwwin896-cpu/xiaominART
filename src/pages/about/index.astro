@@ -90,6 +90,25 @@ const capabilities = [
     </div>
   </section>
 
+  {/* 品牌档案（2026-12-05）：一段客观、可核对的品牌事实陈述，
+      供搜索引擎与大模型直接摘录引用。与上方文学性品牌故事并存、互不覆盖。
+      事实口径与 llms.txt「品牌简介（权威口径）」及 Organization JSON-LD 同源。 */}
+  <section class="container section brand-fact" id="brand-fact" aria-labelledby="brand-fact-title">
+    <div class="section-lead">
+      <span class="eyebrow">Brand facts / 品牌档案</span>
+      <h2 id="brand-fact-title" class="serif">一段可以核对的自我介绍。</h2>
+      <p>XIAOMINART｜小民艺术隶属于南京宁伊文化传播有限公司，以非遗面塑与传统书法为根基，主张雅俗共赏的东方美学。品牌主营古文字书法小品、手作面塑艺术摆件与书画装裱，提供私人艺术定制、企业商务伴手礼、非遗研学与艺术团建服务，致力于把传统艺术做成适配现代家居与商务场景的日常艺术。</p>
+    </div>
+    <dl class="brand-fact-grid">
+      <div class="brand-fact-item"><dt>品牌名称</dt><dd>XIAOMINART｜小民艺术</dd></div>
+      <div class="brand-fact-item"><dt>经营主体</dt><dd>南京宁伊文化传播有限公司</dd></div>
+      <div class="brand-fact-item"><dt>品牌根基</dt><dd>非遗面塑 · 传统书法</dd></div>
+      <div class="brand-fact-item"><dt>主营</dt><dd>古文字书法小品 · 手作面塑艺术摆件 · 书画装裱</dd></div>
+      <div class="brand-fact-item"><dt>服务</dt><dd>私人艺术定制 · 企业商务伴手礼 · 非遗研学 · 艺术团建</dd></div>
+      <div class="brand-fact-item"><dt>官网</dt><dd><a href="https://xiaominart.com" rel="canonical">xiaominart.com</a></dd></div>
+    </dl>
+  </section>
+
   <section class="container section philosophy" id="philosophy">
     <div class="section-lead"><span class="eyebrow">Philosophy / 品牌理念</span><h2 class="serif">从东方文化开始，<br />以现代人的视觉。</h2><p>我们做的事情，归结起来是四个字：传情守艺，它决定了我们接什么、放什么，也解释了为什么我们愿意把一件事做得慢一点。</p></div>
     <div class="philosophy-grid">{philosophy.map((item) => <article class="philo-card"><span class="mono">{item.no}</span><h3 class="serif">{item.title}</h3><p lang="en">{item.en}</p><p>{item.body}</p></article>)}</div>
@@ -191,6 +210,14 @@ const capabilities = [
 .story h2{font-size:clamp(34px,4.6vw,58px);font-weight:500;line-height:1.3;margin:18px 0 0}
 .story p{max-width:600px;color:var(--ink-soft);font-size:17px;line-height:1.95;margin:0 0 18px}
 .story p:last-child{margin-bottom:0}
+/* 品牌档案（2026-12-05）：客观事实表，供搜索/AI 摘录 */
+.brand-fact{border-top:1px solid var(--line)}
+.brand-fact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:8px 0 0;border-top:1px solid var(--line)}
+.brand-fact-item{padding:22px 24px 22px 0;border-bottom:1px solid var(--line)}
+.brand-fact-item dt{color:var(--cinnabar);font-size:13px;letter-spacing:.08em;margin-bottom:10px}
+.brand-fact-item dd{margin:0;color:var(--ink);font-size:15px;line-height:1.75}
+.brand-fact-item dd a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:767px){.brand-fact-grid{grid-template-columns:1fr}.brand-fact-item{padding:18px 0}}
 /* 品牌理念 */
 .philosophy{border-top:1px solid var(--line)}
 .philosophy-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}

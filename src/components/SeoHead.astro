@@ -91,9 +91,12 @@ const buildDate = new Date().toISOString().slice(0, 10);
     {
       '@type': 'Organization',
       '@id': new URL('/#organization', Astro.site ?? Astro.url).href,
+      // 品牌词统一（2026-12-05）：与百科/社交/Meta 简介同源，
+      // name 保留中文主名，统一品牌词「XIAOMINART｜小民艺术」置于 alternateName 首位。
       name: '小民艺术',
-      alternateName: ['XIAOMINART', 'Xiaomin Art', '小民艺术 XIAOMINART'],
-      description: '用心为你写一份好礼。以亲笔书写为起点，提供手写书法礼品、书画定制与企业礼赠。',
+      legalName: '南京宁伊文化传播有限公司',
+      alternateName: ['XIAOMINART｜小民艺术', 'XIAOMINART', 'Xiaomin Art', '小民艺术 XIAOMINART'],
+      description: 'XIAOMINART｜小民艺术，隶属于南京宁伊文化传播有限公司，以非遗面塑与传统书法为根基，主营古文字书法小品、手作面塑艺术摆件与书画装裱，提供私人艺术定制、企业商务伴手礼、非遗研学与艺术团建服务。',
       url: new URL('/', Astro.site ?? Astro.url).href,
       logo: new URL('/assets/brand/xiaominart-logo-full.png', Astro.site ?? Astro.url).href,
       email: 'hi@xiaominart.com',
@@ -101,8 +104,9 @@ const buildDate = new Date().toISOString().slice(0, 10);
       areaServed: { '@type': 'Country', name: '中国' },
       availableLanguage: ['zh-CN'],
       knowsAbout: [
-        '书法礼品', '书画定制', '手写书法', '东方礼品', '送礼推荐',
-        '企业礼赠', '伴手礼定制', '非遗面塑', '题字与祝愿语', '书画装裱'
+        '书法礼品', '书画定制', '手写书法', '古文字书法', '东方礼品', '送礼推荐',
+        '企业礼赠', '伴手礼定制', '非遗面塑', '非遗研学', '艺术团建',
+        '题字与祝愿语', '书画装裱', '雅俗共赏的东方美学'
       ],
       makesOffer: [
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: '手写书法礼品' } },
