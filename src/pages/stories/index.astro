@@ -141,7 +141,7 @@ const facetEntries = Object.entries(FACETS) as [keyof typeof FACETS, (typeof FAC
                 {FACETS.space.options.find((o) => o.key === c.space) && <span class="case-tag-pill">{FACETS.space.options.find((o) => o.key === c.space)?.label}</span>}
                 {FACETS.form.options.find((o) => o.key === c.form) && <span class="case-tag-pill">{FACETS.form.options.find((o) => o.key === c.form)?.label}</span>}
               </div>
-              <a class="case-cta" href={`/custom-commission/?inspiration=${encodeURIComponent(c.title)}&space=${encodeURIComponent(FACETS.space.options.find((o) => o.key === c.space)?.label || '')}`}>以此案例为灵感定制 →</a>
+              <a class="case-cta" href={`/custom-commission/#inspiration=${encodeURIComponent(c.title)}&space=${encodeURIComponent(FACETS.space.options.find((o) => o.key === c.space)?.label || '')}`}>以此案例为灵感定制 →</a>
             </div>
           </article>
         ))}
@@ -164,7 +164,7 @@ const facetEntries = Object.entries(FACETS) as [keyof typeof FACETS, (typeof FAC
                 {FACETS.space.options.find((o) => o.key === c.space) && <span class="case-tag-pill">{FACETS.space.options.find((o) => o.key === c.space)?.label}</span>}
                 {FACETS.form.options.find((o) => o.key === c.form) && <span class="case-tag-pill">{FACETS.form.options.find((o) => o.key === c.form)?.label}</span>}
               </div>
-              <a class="case-cta" href={`/custom-commission/?inspiration=${encodeURIComponent(c.title)}&space=${encodeURIComponent(FACETS.space.options.find((o) => o.key === c.space)?.label || '')}`}>以此案例为灵感定制 →</a>
+              <a class="case-cta" href={`/custom-commission/#inspiration=${encodeURIComponent(c.title)}&space=${encodeURIComponent(FACETS.space.options.find((o) => o.key === c.space)?.label || '')}`}>以此案例为灵感定制 →</a>
             </div>
           </article>
         ))}

@@ -23,7 +23,7 @@ const relatedChannels = channelPages.filter((page) => page.ctaUrl === `/occasion
       <ul>{relatedChannels.map((page) => <li><a href={`/channel/${page.slug}/`}>{page.title.replace('小红书｜', '')}</a><span>小红书渠道专题，可直接在这里看承接方向 →</span></li>)}</ul>
     </section>
   ) : null}
-  <section class="container section next-step"><h2 class="serif">还不确定？告诉我们你想表达什么。</h2><a class="btn btn-primary" href={`/custom-commission/?context=${encodeURIComponent(item.title)}`} data-event="gift_advice_click">获取送礼建议 →</a></section>
+  <section class="container section next-step"><h2 class="serif">还不确定？告诉我们你想表达什么。</h2><a class="btn btn-primary" href={`/custom-commission/#context=${encodeURIComponent(item.title)}`} data-event="gift_advice_click">获取送礼建议 →</a></section>
 </Layout>
 <style>
   .channel-ref { border-top: 1px solid var(--border); padding-top: 28px; }

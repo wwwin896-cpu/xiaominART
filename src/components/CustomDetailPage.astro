@@ -68,7 +68,7 @@ const {
 } = Astro.props;
 
 const canonicalPath = Astro.url.pathname;
-const formHref = `/custom-commission/?context=${encodeURIComponent(contextValue)}`;
+const formHref = `/custom-commission/#context=${encodeURIComponent(contextValue)}`;
 
 const serviceJsonLd = {
   '@context': 'https://schema.org',

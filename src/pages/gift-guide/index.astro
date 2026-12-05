@@ -59,7 +59,7 @@ const products = giftProducts.map((product) => ({
   packaging: product.packaging,
   meaning: product.meaning,
   href: `/gifts/${product.slug}/`,
-  adviceHref: `/custom-commission/?context=送礼建议&inspiration=${encodeURIComponent(product.name)}`,
+  adviceHref: `/custom-commission/#context=送礼建议&inspiration=${encodeURIComponent(product.name)}`,
 }));
 
 const recipientOptions = giftRecipients.map((item) => ({ slug: item.slug, title: item.title, en: item.en, scenes: item.scenes }));
@@ -87,7 +87,7 @@ const decisionData = { products, recipients: recipientOptions, occasions: occasi
     <div class="decision-result" data-decision-result aria-live="polite">
       <p class="result-placeholder" data-result-placeholder>先选「送给谁」，这里会出现 2–3 个合适的方向。</p>
       <div class="result-list" data-result-list hidden></div>
-      <p class="result-empty" data-result-empty hidden>这两个条件交叉后暂时没有完全贴合的方向。<a href="/custom-commission/?context=送礼建议">直接说一句你的情况</a>，我们会给出更合适的建议；也可以先看<a href="/gifts/ready-made/">已经写好的现货小品</a>。</p>
+      <p class="result-empty" data-result-empty hidden>这两个条件交叉后暂时没有完全贴合的方向。<a href="/custom-commission/#context=送礼建议">直接说一句你的情况</a>，我们会给出更合适的建议；也可以先看<a href="/gifts/ready-made/">已经写好的现货小品</a>。</p>
       <div class="result-actions" data-result-actions hidden>
         <button class="btn btn-secondary" type="button" data-result-reset>重新选一次</button>
         <a class="btn btn-link" href="/gifts/ready-made/" data-event="gift_guide_ready_made">想更快送出？看已经写好的现货 →</a>

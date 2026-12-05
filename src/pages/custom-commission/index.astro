@@ -20,8 +20,12 @@ const steps = [
 <script>
   import { submitLead, isHoneypotFilled, CONTACT_FALLBACK, trackEvent, successHtml } from '../../scripts/cloud-forms';
 
-  // ── URL query 预填（P1-01 案例 CTA / 方向工具带参直达，必须保持兼容）──
-  const params = new URLSearchParams(window.location.search);
+  // ── URL 参数预填（P1-01 案例 CTA / 方向工具带参直达，必须保持兼容）──
+  // 站内 CTA 已改用 #context=... 片段，避免 Google 把每个预填组合抓成独立页面
+  // （GSC「备用网页（有适当的规范标记）」）。旧的 ?context=... 外链/收藏夹继续兼容。
+  const query = window.location.search.replace(/^\?/, '');
+  const hash = window.location.hash.replace(/^#/, '');
+  const params = new URLSearchParams(query || hash);
 
   /**
    * 给输入框赋值。对 <select> 做特殊处理：赋值失败（值不在选项里）时插入一个临时选项。
