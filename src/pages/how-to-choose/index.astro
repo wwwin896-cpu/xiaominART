@@ -15,6 +15,7 @@
  */
 import Layout from '../../layouts/Layout.astro';
 import PageFaq from '../../components/PageFaq.astro';
+import Pic from '../../components/Pic.astro';
 import { pageFaqs } from '../../data/page-faqs';
 
 const faqs = pageFaqs['how-to-choose'];
@@ -40,6 +41,32 @@ const dimensions = [
     no: '04',
     title: '看企业采购是否方便',
     body: '批量送客户时，确认能否对公结算、开增值税专用发票、是否有起订量、包装能否统一。这四点直接影响采购流程和到手效果。',
+  },
+];
+
+// 装裱工序实拍（2026-12-06）：把「黑胡桃实木装裱」这条事实视觉化。
+// 只描述可见的动作，不辨认画面里模糊的字迹（辨字协议）。
+const mountingSteps = [
+  {
+    no: '一',
+    title: '上浆',
+    body: '棕刷蘸浆水，在作品背面均匀刷一层。浆要薄、要匀，多了会起皱。',
+    image: '/assets/craft/mounting-paste.jpg',
+    alt: '工匠用棕刷在宣纸作品背面均匀刷上浆水',
+  },
+  {
+    no: '二',
+    title: '刷平',
+    body: '覆上托纸后，用棕刷从中间向四周赶平，把气泡和褶皱赶出去，纸面才服帖。',
+    image: '/assets/craft/mounting-brush.jpg',
+    alt: '工匠用棕刷将装裱中的书法作品刷平赶出气泡',
+  },
+  {
+    no: '三',
+    title: '揭起',
+    body: '托纸与画心贴合牢固后，轻轻揭起检查。边角服帖、无空鼓，才进下一步装框。',
+    image: '/assets/craft/mounting-lift.jpg',
+    alt: '工匠双手轻轻揭起装裱托纸检查贴合是否服帖',
   },
 ];
 
@@ -102,6 +129,28 @@ const facts = [
       </div>
     </section>
 
+    <section class="container section" id="mounting" aria-labelledby="mounting-title">
+      <div class="section-lead">
+        <span class="eyebrow">Behind the frame / 装裱工序</span>
+        <h2 id="mounting-title" class="serif">一幅字，怎么变成能挂起来的样子。</h2>
+        <p>装裱不是把字塞进框里。下面三道工序实拍，来自小民艺术的装裱台——比较服务商时，可以照着问：这几步是不是手工做、做没做到位。</p>
+      </div>
+      <div class="mount-grid">
+        {mountingSteps.map((s) => (
+          <article class="mount-card">
+            <figure class="mount-fig">
+              <Pic src={s.image} alt={s.alt} width={1920} height={1440} loading="lazy" decoding="async" sizes="(max-width: 767px) 92vw, 30vw" />
+            </figure>
+            <div class="mount-copy">
+              <span class="mount-no serif">{s.no}</span>
+              <h3 class="serif">{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
     <PageFaq items={faqs} heading="选礼与选厂商，常见问题" eyebrow="FAQ / 常见问题" />
   </main>
 </Layout>
@@ -117,5 +166,14 @@ const facts = [
   .fact-row dt{color:var(--cinnabar);font-size:14px;letter-spacing:.04em}
   .fact-row dd{margin:0;color:var(--ink);font-size:15px;line-height:1.8}
   .fact-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:28px}
-  @media(max-width:767px){.dim-grid{grid-template-columns:1fr}.dim-card{padding:22px 0}.fact-row{grid-template-columns:1fr;gap:6px}}
+  .mount-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;border-top:1px solid var(--line);padding-top:34px}
+  .mount-card{margin:0}
+  .mount-fig{margin:0;overflow:hidden;background:var(--paper-deep);aspect-ratio:4/3}
+  .mount-fig :global(img){width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s ease}
+  .mount-card:hover .mount-fig :global(img){transform:scale(1.03)}
+  .mount-copy{padding:18px 0 0}
+  .mount-no{color:var(--cinnabar);font-size:13px}
+  .mount-copy h3{font-size:clamp(20px,2.4vw,24px);font-weight:500;margin:8px 0 10px}
+  .mount-copy p{color:var(--ink-soft);font-size:15px;line-height:1.9;margin:0;min-height:5.7em}
+  @media(max-width:767px){.dim-grid{grid-template-columns:1fr}.dim-card{padding:22px 0}.fact-row{grid-template-columns:1fr;gap:6px}.mount-grid{grid-template-columns:1fr;gap:34px}.mount-copy p{min-height:0}}
 </style>
