@@ -58,6 +58,9 @@ const staticRoutes: { path: string; files: string[] }[] = [
   { path: 'gifts/', files: [P('gifts/index.astro'), 'src/lib/keystatic.ts'] },
   { path: 'gifts/ready-made/', files: [P('gifts/ready-made/index.astro'), ...CONTENT] },
   { path: 'gift-guide/', files: [P('gift-guide/index.astro'), 'src/lib/keystatic.ts'] },
+  // 选购指南（GEO 选型意图权威页，2026-12-05）：承接「哪家好 / 怎么选 /
+  // 怎么比较」类提问，FAQ 数据同源 page-faqs.ts。
+  { path: 'how-to-choose/', files: [P('how-to-choose/index.astro'), 'src/data/page-faqs.ts'] },
   // 书法礼品落地页（2026-11-14）：承接「书法礼品」确切搜索词，含 FAQPage 结构化数据
   { path: 'calligraphy-gifts/', files: [P('calligraphy-gifts/index.astro'), 'src/lib/keystatic.ts', ...CONTENT] },
   // 新年礼物专题页（2026-11-30）：承接「新年礼物」「春节礼品」贺岁搜索峰值（元旦/春节时间线 + FAQPage）
