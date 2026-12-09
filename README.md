@@ -86,3 +86,5 @@ Real product images, materials, dimensions, packaging, prices, shipping, lead ti
 ## 部署通道
 
 阿里云 SSH 自动部署已启用（需配置 ALIYUN_SSH_* Secrets）。Cloudflare 通道仅作手动回滚，见 .github/workflows/deploy-cloudflare-rollback.yml。
+
+<!-- 2026-12-09: 百度推送密钥已更新，触发一次正常push部署以验证CI新Secret生效 -->
