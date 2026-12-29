@@ -31,6 +31,12 @@ const ALLOWLIST = new Set([
   // noindex，sitemap 不输出 —— 属于故意为之（宁可少提交，不提交软 404）。
   // 文章上线后 /blog/ 与 /blog/{slug}/ 会自动进 sitemap，本条无需删除。
   '/blog',
+  // 四季节气详情（2026-12-29）：目前是占位薄页（正文只有「更多节气内容将持续呈现」），
+  // 已改 noindex 并撤出 sitemap；等内容补齐后删掉这四条、恢复登记即可。
+  '/seasons/spring',
+  '/seasons/summer',
+  '/seasons/autumn',
+  '/seasons/winter',
 ]);
 
 // ---------- 收集 dist 里的页面 ----------
