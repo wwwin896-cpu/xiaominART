@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getGiftCatalog } from '../lib/keystatic';
-import { artists, work, channelPages, seasons } from '../data/content';
+import { artists, work, channelPages } from '../data/content';
 import { getReadyMadeWorks } from '../lib/ready-made';
 import { getArchives } from '../lib/code-registry';
 import { lastmodFor } from '../lib/seo';
@@ -143,11 +143,11 @@ const dynamicRoutes: { path: string; files: string[] }[] = [
     files: [P('channel/[slug].astro'), ...CONTENT],
   })),
   // 祝愿词条页已下线（2026-10-15 精简，301 回首页）；blessings 数据保留备「字游记」
-  // 四季节气详情（2026-10-07 补录，内容偏薄但可索引）
-  ...seasons.map((s) => ({
-    path: `seasons/${s.slug}/`,
-    files: [P('seasons/[slug].astro'), ...CONTENT],
-  })),
+  // 四季节气详情（2026-10-07 补录，2026-12-29 撤出）
+  // 实测：4 个详情页正文只有「今天适合写给谁」+「更多节气内容将持续呈现」，
+  // 去重后独有内容几乎为零（相似度 0.41–0.67），是标准占位薄页。
+  // 已改为 noindex（见 seasons/[slug].astro），sitemap 不再提交，
+  // 等四季各写出真正的节气内容后再登记回来。
   // 送礼场合 / 送礼对象落地页（2026-10-07 补录：带商品网格的真实内容页；被 301 的是索引页）
   ...getGiftCatalog().occasions.map((item) => ({
     path: `occasions/${item.slug}/`,

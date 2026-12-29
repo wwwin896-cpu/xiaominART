@@ -28,7 +28,37 @@ const asList = (value: unknown) => Array.isArray(value) ? value.map(String) : []
  * TypeScript 也不报错（因为压根没读）。现在显式声明，让「有文案但没接线」
  * 这类问题在类型层就暴露出来。
  */
-type SeoOverrides = { seoTitle?: string; seoDescription?: string };
+type SeoOverrides = {
+  seoTitle?: string;
+  seoDescription?: string;
+  /**
+   * 2026-12-29：`body` 与 `faq` 此前同样「写了没接线」——
+   * 12 个场景页（recipients / occasions）的 YAML 里有 body 一句话，
+   * 模板却只渲染 intro + 商品网格，导致这些页去重后独有内容不足 4%，
+   * 百度判定为低质重复页而不予索引。现在读进来，模板渲染成正文 + FAQ。
+   */
+  body?: string;
+  faq?: { q: string; a: string }[];
+  /**
+   * 2026-12-29：`recommendedGiftSlugs` 同样一直是「写了没接线」——
+   * 模板不读它，改用 getGiftsForScene() 把 26 件商品全铺到 12 个场景页上，
+   * 于是每个场景页 = 一张商品列表，去重后独有内容不足 4%（实测 1.4%），
+   * 属百度眼中的重复薄页。现在按推荐位优先出 4–6 件，其余收进「看全部」。
+   */
+  recommended?: string[];
+};
+
+const asBody = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
+
+const asFaq = (value: unknown): { q: string; a: string }[] =>
+  Array.isArray(value)
+    ? value
+        .map((item) => {
+          const row = (item ?? {}) as Record<string, unknown>;
+          return { q: String(row.q ?? '').trim(), a: String(row.a ?? '').trim() };
+        })
+        .filter((item) => item.q && item.a)
+    : [];
 
 export type GiftCatalog = {
   products: GiftProduct[];
@@ -73,11 +103,11 @@ export function getGiftCatalog(): GiftCatalog {
   // seoDescription → desc → intro 的优先级取用。
   const occasions = giftOccasions.map((fallback) => {
     const record = occasionOverrides.find((item) => item.slug === fallback.slug)?.data;
-    return record && record.published !== false ? { ...fallback, title: String(record.title ?? fallback.title), en: String(record.englishTitle ?? fallback.en), intro: String(record.intro ?? fallback.intro), seoDescription: typeof record.seoDescription === 'string' && record.seoDescription ? record.seoDescription : undefined } : fallback;
+    return record && record.published !== false ? { ...fallback, title: String(record.title ?? fallback.title), en: String(record.englishTitle ?? fallback.en), intro: String(record.intro ?? fallback.intro), seoDescription: typeof record.seoDescription === 'string' && record.seoDescription ? record.seoDescription : undefined, body: asBody(record.body), faq: asFaq(record.faq), recommended: asList(record.recommendedGiftSlugs) } : fallback;
   });
   const recipients = giftRecipients.map((fallback) => {
     const record = recipientOverrides.find((item) => item.slug === fallback.slug)?.data;
-    return record && record.published !== false ? { ...fallback, title: String(record.title ?? fallback.title), en: String(record.englishTitle ?? fallback.en), intro: String(record.intro ?? fallback.intro), seoDescription: typeof record.seoDescription === 'string' && record.seoDescription ? record.seoDescription : undefined } : fallback;
+    return record && record.published !== false ? { ...fallback, title: String(record.title ?? fallback.title), en: String(record.englishTitle ?? fallback.en), intro: String(record.intro ?? fallback.intro), seoDescription: typeof record.seoDescription === 'string' && record.seoDescription ? record.seoDescription : undefined, body: asBody(record.body), faq: asFaq(record.faq), recommended: asList(record.recommendedGiftSlugs) } : fallback;
   });
 
   return { products, occasions, recipients, scenes: giftScenes, tiers: giftTierLabels };

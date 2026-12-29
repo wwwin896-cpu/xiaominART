@@ -1,20 +1,43 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import GiftCard from '../../components/GiftCard.astro';
-import { getGiftCatalog, getGiftsForScene } from '../../lib/keystatic';
+import PageFaq from '../../components/PageFaq.astro';
+import { getGiftCatalog, getGiftsForScene, getGiftBySlug } from '../../lib/keystatic';
 export const prerender = true;
 export function getStaticPaths() { return getGiftCatalog().recipients.map((item) => ({ params: { slug: item.slug }, props: { item } })); }
 const { item } = Astro.props;
-const products = getGiftsForScene(item.scenes);
+// 推荐位优先（YAML 的 recommendedGiftSlugs），不足 6 件再从同场景补；
+// 之前这里直接铺 getGiftsForScene() 的全部 26 件，12 个场景页变成同一张商品列表。
+const recommendedSlugs = item.recommended ?? [];
+const sceneProducts = getGiftsForScene(item.scenes);
+const products = [
+  ...recommendedSlugs.map((slug) => getGiftBySlug(slug)).filter((p): p is NonNullable<ReturnType<typeof getGiftBySlug>> => Boolean(p)),
+  ...sceneProducts.filter((p) => !recommendedSlugs.includes(p.slug)),
+].slice(0, 6);
+const totalCount = new Set([...recommendedSlugs, ...sceneProducts.map((p) => p.slug)]).size;
+// 2026-12-29：YAML 里的 body / faq 此前没被渲染（只出 intro + 商品网格），
+// 去重后每页独有内容不足 4%，属百度眼中的重复薄页。现在按段渲染正文 + FAQ。
+const bodyParagraphs = (item.body ?? '').split(/\n{2,}/).map((p) => p.trim()).filter(Boolean);
+const faqItems = item.faq ?? [];
 // 2026-10-28 审计修复：同 occasions/[slug].astro —— 用 YAML 的 seoDescription 优先。
 const metaDesc = item.seoDescription ?? item.desc ?? item.intro;
 const metaTitle = item.seoTitle ?? `${item.title}礼物怎么选｜手写书法礼品｜小民艺术`;
 ---
 <Layout title={metaTitle} description={metaDesc}>
   <section class="container page-head"><span class="eyebrow">Recipient / {item.en}</span><h1 class="serif">{item.title}</h1><p lang="en">{item.en}</p><p>{item.intro} 先确认关系的分寸，再查看礼物寓意、预算、包装和交付参考。</p><a class="btn btn-primary" href="/gift-guide/">返回选礼指南 →</a></section>
-  <section class="container section related"><span class="eyebrow">Xiaomin Gifts / 相关小民好礼</span><h2 class="serif">适合这段关系的礼物方向</h2><div class="gift-grid">{products.length ? products.map((product) => <GiftCard product={product} />) : <p>相关礼物正在整理中，可以先提交送礼建议。</p>}</div></section>
+  {bodyParagraphs.length ? (
+    <section class="container section scene-story" aria-label={`${item.title}怎么选`}>
+      {bodyParagraphs.map((para, i) => <p class={i === 0 ? 'story-lead' : undefined}>{para}</p>)}
+    </section>
+  ) : null}
+  <section class="container section related"><span class="eyebrow">Xiaomin Gifts / 相关小民好礼</span><h2 class="serif">适合这段关系的礼物方向</h2><div class="gift-grid">{products.length ? products.map((product) => <GiftCard product={product} />) : <p>相关礼物正在整理中，可以先提交送礼建议。</p>}</div>{totalCount > products.length ? <p class="grid-more">这一场景共 {totalCount} 件可选，这里先列出 {products.length} 件。<a href="/gifts/">看全部小民好礼 →</a></p> : null}</section>
+  {faqItems.length ? <PageFaq items={faqItems} heading={`${item.title}，先把这几件事说清楚`} /> : null}
   <section class="container section next-step"><h2 class="serif">想让礼物更贴合你们的故事？</h2><a class="btn btn-primary" href={`/custom-commission/#context=${encodeURIComponent(item.title)}`} data-event="gift_advice_click">获取送礼建议 →</a></section>
 </Layout>
 <style>
-  .page-head { padding: 90px 0 66px; } .page-head h1 { font-size: clamp(52px, 7vw, 90px); font-weight: 500; margin: 20px 0 8px; } .page-head p { max-width: 700px; color: var(--ink-soft); font-size: 18px; } .page-head p[lang='en'] { font: 25px var(--font-display-en), Georgia, serif; color: var(--cinnabar-deep); } .page-head .btn { margin-top: 18px; } .related, .next-step { border-top: 1px solid var(--line); } .related h2, .next-step h2 { font-size: clamp(38px, 5vw, 64px); font-weight: 500; margin: 18px 0 32px; } .gift-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px; } @media (max-width: 767px) { .page-head { padding: 56px 0 42px; } .page-head h1 { font-size: 48px; } .page-head p { font-size: 16px; } .gift-grid { grid-template-columns: 1fr; } }
+  .page-head { padding: 90px 0 66px; } .page-head h1 { font-size: clamp(52px, 7vw, 90px); font-weight: 500; margin: 20px 0 8px; } .page-head p { max-width: 700px; color: var(--ink-soft); font-size: 18px; } .page-head p[lang='en'] { font: 25px var(--font-display-en), Georgia, serif; color: var(--cinnabar-deep); } .page-head .btn { margin-top: 18px; }
+  .scene-story { max-width: 780px; border-top: 1px solid var(--line); }
+  .scene-story p { color: var(--ink-soft); font-size: 17px; line-height: 1.95; margin: 0 0 18px; }
+  .scene-story .story-lead { color: var(--ink); font-size: 20px; line-height: 1.9; }
+  .related, .next-step { border-top: 1px solid var(--line); } .related h2, .next-step h2 { font-size: clamp(38px, 5vw, 64px); font-weight: 500; margin: 18px 0 32px; } .grid-more { margin: 26px 0 0; color: var(--meta); font-size: 14px; } .grid-more a { color: var(--ink); border-bottom: 1px solid var(--border); } .gift-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 24px; } @media (max-width: 767px) { .page-head { padding: 56px 0 42px; } .page-head h1 { font-size: 48px; } .page-head p { font-size: 16px; } .gift-grid { grid-template-columns: 1fr; } }
 </style>
