@@ -31,6 +31,10 @@ on:
       - '.baidu-pushed.json'
       - '.indexnow-pushed.json'
       - 'deploy/server-state.txt'
+  # 2026-12-29：每日定时跑一次，续推百度剩余 URL（配额 10 条/天）。
+  # 之前只有 push 触发：仓库没有新提交时，百度推送就随部署一起停摆（12-09 → 12-29 断了 20 天）。
+  schedule:
+    - cron: '30 1 * * *'   # UTC 01:30 = 北京时间 09:30
   workflow_dispatch: {}
 
 permissions:
@@ -245,7 +249,11 @@ jobs:
           BEFORE: ${{ github.event.before }}
         run: |
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"; exit 0
+            # 2026-12-29 修复：workflow_dispatch / schedule 没有 before，
+            # 旧逻辑 changed=true 会去 rsync 仓库里根本不存在的 server/package.json → 步骤失败。
+            # 改为保守跳过 API 上传：API 改动本该由 push 触发的那次部署上传。
+            echo "⚠ 无 before（手动/定时触发），跳过 API bundle 上传"
+            echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           CHANGED=$(git diff --name-only "$BEFORE" HEAD -- functions/ server/ | head -1)
           if [ -z "$CHANGED" ]; then
